@@ -53,3 +53,17 @@ gdmp.console.register('give', 'give yourself an item: give <item> [count]', (arg
 
 Commands run on the player's own client, like everything else in a client script. Anything that matters to other
 players (an item, a score) still goes through the server: send it with `gdmp.net` and let the server decide.
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`):
+
+```ts
+interface Console {
+  /** `name`: 1..24 of `a-z 0-9 _ -`, starting with a letter. The handler may return what the console shows. */
+  register(name: string, description: string, handler: (args: string[], line: string) => unknown): void;
+  print(...values: unknown[]): void;
+  warn(...values: unknown[]): void;
+  error(...values: unknown[]): void;
+}
+```

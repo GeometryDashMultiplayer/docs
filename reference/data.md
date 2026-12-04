@@ -31,3 +31,47 @@ gdmp.players.onSpawn(async p => {
   gdmp.log(p.name, "has", save.gold, "gold");
 });
 ```
+
+
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`), comments included:
+
+```ts
+interface Data {
+  getStore<T = Received>(name: string): DataStore<T>;
+  getOrderedStore(name: string): OrderedStore;
+  status(): Promise<{ backend: 'local' | 'hub'; environment: 'local' | 'dev' | 'live'; [key: string]: unknown }>;
+}
+
+interface DataStore<T = Received> {
+  readonly name: string;
+  readonly kind: 'kv';
+  get(key: string): Promise<T | null>;
+  getEntry(key: string): Promise<DataEntry<T> | null>;
+  set(key: string, value: T, options?: { ifVersion?: number; users?: (string | number)[] }): Promise<DataWriteResult>;
+  update(key: string, fn: (old: T | null, meta: DataEntry<T> | null) => T | undefined, options?: { users?: (string | number)[] }): Promise<T>;
+  increment(key: string, step?: number): Promise<number>;
+  remove(key: string, options?: { ifVersion?: number }): Promise<boolean>;
+  list(options?: { prefix?: string; cursor?: string; limit?: number }): Promise<{ keys: string[]; cursor: string | null }>;
+}
+
+interface OrderedStore {
+  readonly name: string;
+  readonly kind: 'ordered';
+  get(key: string): Promise<number | null>;
+  set(key: string, value: number): Promise<DataWriteResult>;
+  increment(key: string, step?: number): Promise<number>;
+  remove(key: string): Promise<boolean>;
+  top(limit: number, options?: { ascending?: boolean; cursor?: string }): Promise<{ entries: { key: string; value: number; rank: number }[]; cursor: string | null }>;
+  rank(key: string): Promise<number | null>;
+}
+
+interface DataEntry<T = Received> { readonly value: T; readonly version: number; readonly updated: number; readonly users: string[] }
+
+interface DataError extends Error {
+  readonly code: 'RATE_LIMITED' | 'CONFLICT' | 'TOO_LARGE' | 'QUOTA' | 'NOT_A_NUMBER' | 'UNAVAILABLE' | string;
+  readonly retryAfterMs?: number;
+}
+```

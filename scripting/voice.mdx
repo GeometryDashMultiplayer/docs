@@ -76,3 +76,29 @@ gdmp.voice.onSpeaking((id, speaking) => setBubble(id, speaking));
 ```
 
 A player can always mute anyone for themselves, whatever your script sets.
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`):
+
+```ts
+interface VoiceServer {
+  /** `""` = the default channel. */
+  setChannel(playerId: PlayerId, name: string): void;
+  getChannel(playerId: PlayerId): string;
+  setMuted(playerId: PlayerId, muted: boolean): void;
+  isMuted(playerId: PlayerId): boolean;
+  isSpeaking(playerId: PlayerId): boolean;
+}
+
+interface VoiceClient {
+  isEnabled(): boolean;
+  isSpeaking(playerId: PlayerId): boolean;
+  onSpeaking(cb: Callback<[playerId: PlayerId, speaking: boolean]>): void;
+  /** 0..2. */
+  setVolume(playerId: PlayerId, volume: number): void;
+  getVolume(playerId: PlayerId): number;
+  channel(): string;
+  playSound(sound: 'join' | 'leave' | 'mute' | 'unmute'): void;
+}
+```

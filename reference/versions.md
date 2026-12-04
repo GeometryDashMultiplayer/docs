@@ -6,7 +6,7 @@ description: "API levels, and what stays the same in every 1.x release."
 <!-- Made from the GDMP API spec by the GDMP team (website/scripts/sync-docs.mjs). Fixes welcome: the team carries them into the spec. -->
 `gdmp.version` is the **API level** as a string: `"77"` for 1.0, `"89"` with player touch, `"90"` with sounds
 (`gdmp.audio`) and UI icons / sprites / fades, `"91"` with outlines and moving UI, `"92"` with free (X/Y) movement and
-more input keys, `"93"` with data stores, `"103"` with `gdmp.sprites`. It only grows. Compare it as a number: `Number(gdmp.version) >= 92`.
+more input keys, `"93"` with data stores, `"103"` with `gdmp.sprites`, `"120"` with `gdmp.console`, `"122"` with `gdmp.voice`. It only grows. Compare it as a number: `Number(gdmp.version) >= 92`.
 
 ## API 1.0: the freeze
 

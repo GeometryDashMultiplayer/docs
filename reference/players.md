@@ -47,3 +47,74 @@ gdmp.players.onTouch(e => {
   gdmp.state.set("it", it);
 });
 ```
+
+
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`), comments included:
+
+```ts
+/** A player, as a frozen copy. The optional groups are absent (not zero) when the host does not have them. */
+interface Player {
+  readonly id: PlayerId;
+  readonly name: string;
+  readonly connected: boolean;
+  readonly joined: boolean;
+  readonly inLevel: boolean;
+  readonly alive: boolean;
+  readonly dead: boolean;
+  readonly levelId?: number;
+  readonly isLocal?: boolean;
+  readonly experience?: { readonly id: string; readonly version: number; readonly instance: string } | null;
+  /** Only while the player is in a level. */
+  readonly position?: Vec2;
+  readonly rotation?: number;
+  readonly facing?: 'left' | 'right';
+  readonly form?: string;
+  readonly icon?: number;
+  readonly hasLook?: boolean;
+  readonly primaryColor?: Rgb;
+  readonly secondaryColor?: Rgb;
+  readonly animation?: { readonly id: number; readonly frame: number };
+}
+
+interface PlayersCommon {
+  count(): number;
+  get(id: PlayerId): Player | null;
+  list(): Player[];
+  onJoin(cb: Callback<[player: Player]>): void;
+  onLeave(cb: Callback<[player: Player]>): void;
+  onSpawn(cb: Callback<[player: Player]>): void;
+  onDeath(cb: Callback<[player: Player]>): void;
+  onRespawn(cb: Callback<[player: Player]>): void;
+  /** Level 89. Fires once per meeting: they must part before it fires again. */
+  onTouch(cb: Callback<[event: TouchEvent]>): void;
+  onTouchEnd(cb: Callback<[event: TouchEvent]>): void;
+  /** Who touches that player now (after the last tick), ascending. */
+  touching(id: PlayerId): PlayerId[];
+  /** `units` in (0, 3000]; returns the previous distance. */
+  setTouchDistance(units: number): number;
+}
+
+interface PlayersServer extends PlayersCommon {
+  /** GD's own restart for that player. `true` = sent to that player's game. */
+  respawn(id: PlayerId): boolean;
+  teleport(id: PlayerId, x: number, y: number): boolean;
+  teleport(id: PlayerId, position: { x: number; y: number }): boolean;
+  freeze(id: PlayerId, on?: boolean): boolean;
+  /** Level 92. */
+  setMovement(id: PlayerId, mode: MovementMode, options?: { speed?: number }): boolean;
+  setVisible(id: PlayerId, visible: boolean, viewerId?: PlayerId): boolean;
+  /** Level 91. `null` = none. */
+  setOutline(id: PlayerId, color: Color | null): boolean;
+}
+
+/** Two players started (or stopped) touching. `a < b`. `playerA` / `playerB` is null for a player who left. */
+interface TouchEvent {
+  readonly a: PlayerId;
+  readonly b: PlayerId;
+  readonly playerA: Player | null;
+  readonly playerB: Player | null;
+}
+```

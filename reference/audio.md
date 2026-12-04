@@ -38,3 +38,35 @@ gdmp.audio.play({ gd: "explode_11" }, { volume: 1.0, speed: 1.3 }, tagged);
 // client: a humming machine in the level, louder as you get near it
 gdmp.audio.play({ gd: "dangerLoop" }, { loop: true, id: "hum", at: { x: 900, y: 300 }, range: 500 });
 ```
+
+
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`), comments included:
+
+```ts
+/** A package file (`"sounds/tag.ogg"`), GD's SFX library by id, or one of GD's own game sounds by name. */
+type Sound = string | { sfx: number } | { gd: string };
+
+interface SoundOptions {
+  /** 0..2 (1). */ volume?: number;
+  /** 0.25..4 (1); the pitch moves with it. */ speed?: number;
+  loop?: boolean;
+  /** A name to stop it by: 1..32 of `A-Z a-z 0-9 _ . : -`. */ id?: string;
+  /** A positional sound: it sits at that point and fades with the distance from the local player. */ at?: { x: number; y: number };
+  /** 30..100000 (600). */ range?: number;
+}
+
+interface AudioServer {
+  /** To everyone, or to one player. */
+  play(sound: Sound, options?: SoundOptions, playerId?: PlayerId): boolean;
+  stop(id?: string, playerId?: PlayerId): boolean;
+}
+
+interface AudioClient {
+  /** `false` = not played (the log says why). At most 40 a second. */
+  play(sound: Sound, options?: SoundOptions): boolean;
+  stop(id?: string): boolean;
+}
+```

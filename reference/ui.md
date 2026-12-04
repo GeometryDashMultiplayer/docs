@@ -41,3 +41,49 @@ gdmp.time.after(3000, () => {
   const t = gdmp.time.every(50, () => { o -= 0.1; line.setStyle({ opacity: Math.max(0, o) }); if (o <= 0) { gdmp.time.cancel(t); gdmp.ui.destroy(line); } });
 });
 ```
+
+
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`), comments included:
+
+```ts
+interface TextStyle {
+  /** GD's fonts 1..60; 0 = GDMP's stroke font. */ font?: number;
+  align?: 'left' | 'center' | 'right';
+  /** 0.25..4. */ size?: number;
+  color?: Color;
+  /** 0..1 (level 90). */ opacity?: number;
+}
+
+interface Box { x?: number; y?: number; width?: number; height?: number }
+
+interface UiElement extends UiNode {
+  /** Buttons. */
+  onClick(cb: () => void): void;
+  /** Level 90: only what is given changes. */
+  setStyle(style: { color?: Color; opacity?: number; size?: number }): boolean;
+}
+
+interface UiWindow extends UiNode {
+  /** Text up to 48 characters. */
+  addLabel(options: Box & TextStyle & { text?: string }): UiElement;
+  addButton(options: Box & TextStyle & { text?: string }): UiElement;
+  /** Level 90: a player's real GD icon, or an explicit look (cube icon 1..999, two colours). */
+  addIcon(options: Box & ({ player: PlayerId } | { icon: number; primary?: Color; secondary?: Color })): UiElement;
+  /** Level 90: one of GD's own sprite frames (`"GJ_completesIcon_001.png"`). */
+  addSprite(options: Box & { frame: string; size?: number; color?: Color; opacity?: number }): UiElement;
+}
+
+interface Ui {
+  createWindow(options: Box & { title?: string; visible?: boolean; transparent?: boolean }): UiWindow;
+  destroy(node: UiWindow | UiElement): void;
+  get(node: UiWindow | UiElement): { readonly [key: string]: unknown } | null;
+  setVisible(node: UiWindow | UiElement, visible: boolean): void;
+  /** The surface in UI points (null before the first level). */
+  screen(): { readonly width: number; readonly height: number } | null;
+  /** Level 93: keep the mouse cursor shown during play (`true`) or give GD its own behaviour back. */
+  setCursor(visible: boolean): boolean;
+}
+```

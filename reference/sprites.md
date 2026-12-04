@@ -66,3 +66,51 @@ the level's object layer, the parent of GD's player. The script's calls go into 
 them and runs animations, glides, follows and parallax every frame (the camera is the object layer's own transform).
 A level restart or change rebuilds every sprite where it was. Limits: 64 sheets, 1024 sprites, 32 frames per animation,
 4096 queued changes (more at once: the call returns false / throws "busy").
+
+
+
+## TypeScript
+
+The declarations from [the GDMP types](/scripting/typescript/) (`namespace GDMP`), comments included:
+
+```ts
+interface Sheet { readonly id: number; readonly frames: number; readonly columns: number; readonly rows: number;
+                  readonly width: number; readonly height: number; readonly path: string }
+
+interface Animation { frames: number[] | { from: number; to: number }; fps?: number; loop?: boolean }
+
+interface SpriteFields {
+  x?: number; y?: number;
+  /** Draw order among the sprites and the level's layers (negative = behind the player). */ z?: number;
+  frame?: number;
+  /** 1 = moves with the level, 0 = fixed on the screen, 0.3 = far away. */ parallax?: number;
+  parallaxY?: number;
+  scale?: number;
+  flipX?: boolean; flipY?: boolean;
+  color?: Color;
+  /** 0..1. */ opacity?: number;
+  visible?: boolean;
+  /** [0.5, 0] = bottom centre; default the centre [0.5, 0.5]. */ anchor?: [number, number];
+  /** Multiplied by `setTint` (default true). */ tint?: boolean;
+  /** Sit on that player every frame (x / y become an offset). */ follow?: 'local' | PlayerId;
+  faceWithPlayer?: boolean;
+  hidePlayerIcon?: boolean;
+}
+
+type SpriteCreate = SpriteFields & ({ sheet: Sheet | number; play?: Animation } | { icon: 'local' | PlayerId });
+
+interface Sprite {
+  set(fields: SpriteFields): boolean;
+  play(animation: Animation): boolean;
+  stop(): void;
+  moveTo(x: number, y: number, ms: number): boolean;
+  remove(): boolean;
+}
+
+interface Sprites {
+  load(path: string, options?: { frameWidth?: number; frameHeight?: number; pixel?: number; smooth?: boolean }): Sheet;
+  create(sprite: SpriteCreate): Sprite;
+  camera(): { readonly left: number; readonly bottom: number; readonly width: number; readonly height: number } | null;
+  setTint(color: Color): void;
+}
+```

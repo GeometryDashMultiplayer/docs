@@ -1,0 +1,209 @@
+---
+title: Using TypeScript
+description: Autocomplete, inline docs and mistakes caught before you test -- in TypeScript, or in plain JavaScript.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+GDMP runs JavaScript, but you can write your scripts in **TypeScript**, or keep JavaScript and let your editor check it.
+Either way you install the **GDMP types**: every name of the `gdmp` global, with its arguments, what it returns and the
+shape of every event. Your editor then completes `gdmp.players.` for you, shows the docs of each call as you type, and
+underlines a mistake (a typo, a missing argument, a call the server doesn't have) before you ever start the game.
+
+The types are open source: **[GeometryDashMultiplayer/types](https://github.com/GeometryDashMultiplayer/types)**. Every page of the
+[API reference](/reference/overview/) ends with its part of them.
+
+## One `gdmp` per host
+
+A server script, a Play client script and a Build script each get a different `gdmp` (see
+[where a script runs](/reference/overview/#where-a-script-runs-and-what-it-gets)): `gdmp.player` exists only on a client,
+`gdmp.nametags` only on the server. So you pick the types for the folder you're in:
+
+| Script | Types | Only there |
+|---|---|---|
+| `scripts/server/main.js` | `gdmp-types/server` | `players.respawn` / `teleport` / `freeze`..., `nametags`, `economy` (full), `data`, `state.set` |
+| `scripts/client/main.js` | `gdmp-types/client` | `player`, `input`, `ui`, `web`, `sprites`, `voice`, `console` |
+| `scripts/build/main.js` | `gdmp-types/build` | `world` / `level` editing, `build.save()` |
+| code that runs on several | `gdmp-types/shared` | only what every host has |
+
+Call a name the host doesn't have and the editor says so:
+
+```txt
+gdmp.player.respawn();      // in a server script
+         ~~~~~~
+Property 'player' does not exist on type 'ServerApi'. Did you mean 'players'?
+```
+
+## Plain JavaScript: just add two lines
+
+No build step: your package stays exactly as it is.
+
+<Steps>
+
+1. Install the types in your package folder (you need [Node.js](https://nodejs.org)):
+
+   ```sh
+   npm install --save-dev github:GeometryDashMultiplayer/types
+   ```
+
+2. Put these two lines at the top of each script, with that script's host:
+
+   ```js title="scripts/client/main.js"
+   // @ts-check
+   /// <reference types="gdmp-types/client" />
+   ```
+
+3. Open the folder in **VS Code** (or any editor with TypeScript support). Hover a call to read its docs; mistakes are
+   underlined in red.
+
+</Steps>
+
+:::tip[Your tool chain stays on your PC]
+GDMP never packs `node_modules/` or hidden files and folders (`.git`, `.vscode`...): they don't reach players and don't
+count against the package limits. Everything else in the folder is published, `package.json` included (it's tiny).
+:::
+
+## TypeScript
+
+Write `.ts` files in a `src/` folder and build them into the `scripts/` files GDMP runs. With TypeScript you can also
+split your code into several files with `import`: the build joins them into the one file each host loads.
+
+<Steps>
+
+1. Install TypeScript, [esbuild](https://esbuild.github.io) (the bundler) and the types:
+
+   ```sh
+   npm install --save-dev typescript esbuild github:GeometryDashMultiplayer/types
+   ```
+
+2. Lay out `src/` like `scripts/`, with one `tsconfig.json` per host:
+
+   ```txt
+   my-experience/
+     manifest.json
+     package.json
+     src/
+       tsconfig.base.json
+       server/   main.ts  tsconfig.json
+       client/   main.ts  tsconfig.json
+       shared/   rules.ts            <- imported by both
+     scripts/                        <- built, what GDMP runs
+       server/main.js
+       client/main.js
+   ```
+
+   <Tabs>
+   <TabItem label="src/tsconfig.base.json">
+   ```json
+   {
+     "compilerOptions": {
+       "strict": true, "target": "ES2022", "lib": ["ES2022"], "types": [], "noEmit": true,
+       "module": "ESNext", "moduleResolution": "Bundler", "isolatedModules": true
+     }
+   }
+   ```
+   </TabItem>
+   <TabItem label="src/server/tsconfig.json">
+   ```json
+   {
+     "extends": "../tsconfig.base.json",
+     "compilerOptions": { "types": ["gdmp-types/server"] },
+     "include": ["**/*.ts", "../shared/**/*.ts"]
+   }
+   ```
+   </TabItem>
+   <TabItem label="src/client/tsconfig.json">
+   ```json
+   {
+     "extends": "../tsconfig.base.json",
+     "compilerOptions": { "types": ["gdmp-types/client"] },
+     "include": ["**/*.ts", "../shared/**/*.ts"]
+   }
+   ```
+   </TabItem>
+   </Tabs>
+
+   `"lib": ["ES2022"]` with no `DOM`: GDMP scripts have no `window`, `fetch`, `console` or `require`, so the editor
+   flags them too. (Log with `gdmp.log`.)
+
+3. Add the scripts to `package.json`:
+
+   ```json title="package.json"
+   {
+     "scripts": {
+       "check": "tsc -p src/server && tsc -p src/client",
+       "build": "npm run check && esbuild src/server/main.ts --bundle --format=iife --target=es2022 --outfile=scripts/server/main.js && esbuild src/client/main.ts --bundle --format=iife --target=es2022 --outfile=scripts/client/main.js"
+     }
+   }
+   ```
+
+4. Write the code:
+
+   <Tabs>
+   <TabItem label="src/shared/rules.ts">
+   ```ts
+   export const ROUND_MS = 60_000;
+   export interface Score { name: string; points: number }
+   export const label = (s: Score): string => `${s.name}: ${s.points}`;
+   ```
+   </TabItem>
+   <TabItem label="src/server/main.ts">
+   ```ts
+   import { ROUND_MS, type Score, label } from '../shared/rules';
+
+   const scores = new Map<number, Score>();
+   gdmp.players.onJoin(p => {
+     scores.set(p.id, { name: p.name, points: 0 });
+     gdmp.state.set('scores', [...scores.values()].map(label));
+   });
+   gdmp.time.every(ROUND_MS, () => gdmp.net.broadcast('round', { ends: gdmp.time.now() + ROUND_MS }));
+   ```
+   </TabItem>
+   <TabItem label="src/client/main.ts">
+   ```ts
+   const win = gdmp.ui.createWindow({ x: 10, y: 10, width: 220, height: 60, transparent: true });
+   const line = win.addLabel({ text: 'Waiting...', font: 1, size: 0.6 });
+
+   gdmp.state.onChanged(c => {
+     if (c.key === 'scores') line.setText((c.value as string[]).join('  '));
+   });
+   ```
+   </TabItem>
+   </Tabs>
+
+5. Build, then test in GDMP as usual (the launcher's **Test**, or the Build menu):
+
+   ```sh
+   npm run build
+   ```
+
+   The build stops at the first type error, so a broken script never reaches the game.
+
+</Steps>
+
+Your `.ts` files in `src/` are published with the package, like the `.js` files GDMP runs (players' games download
+both). If you'd rather keep them to yourself, put the TypeScript project one folder up and point the build's
+`--outfile` into the package.
+
+## Good to know
+
+- **What you receive is `any`.** A message's `data` and a state value are JSON your own scripts sent, so the types
+  can't know their shape. Say it once: `const msg = e.data as BuyRequest;`. What you *send* must be JSON (no
+  functions, no `Map`), and the types check that.
+- **Stores can be typed.** `gdmp.data.getStore<Save>('players')` makes `get`, `set` and `update` use your `Save` type.
+- **Values are read-only.** A player, a zone event or a level object is a frozen copy: the types mark every field
+  `readonly`, so changing one is an error in the editor instead of a `TypeError` in the game.
+- **Capabilities.** The types show every namespace the host *can* have. If your manifest doesn't declare a
+  capability, that namespace is `undefined` when the script runs ([capabilities](/reference/overview/#where-a-script-runs-and-what-it-gets)).
+- **API levels.** The types follow the newest API level. A call marked *Level 92* in its docs needs that level:
+  `if (Number(gdmp.version) >= 92) ...` if your experience must also run on older games.
+
+## Check a package you already have
+
+The types repo has a checker that type-checks every script of a package (or a folder of packages) against its host,
+without changing anything:
+
+```sh
+npm install --save-dev typescript
+node node_modules/gdmp-types/tools/check-experiences.mjs .
+```
