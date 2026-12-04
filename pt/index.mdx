@@ -1,0 +1,44 @@
+---
+title: "GDMP Creators"
+description: "Crie experiências multiplayer em fases do Geometry Dash: sem código com objetos do Studio, ou com JavaScript quando quiser mais."
+template: splash
+hero:
+  title: "Deixe o Geometry Dash multiplayer"
+  tagline: "Construa a fase no próprio editor do Geometry Dash. Adicione as regras com objetos do Studio (sem código) ou com JavaScript. Publique no GDMP e jogue com todo mundo."
+  actions:
+    - text: "Crie sua primeira experiência"
+      link: /pt/start/first-experience/
+      icon: right-arrow
+      variant: primary
+    - text: "Referência da API"
+      link: /pt/reference/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Escolha seu caminho
+
+<CardGrid>
+  <Card title="Sem código: objetos do Studio" icon="puzzle">
+    Escreva uma linha num objeto de texto -- `gdmp game race`, `gdmp zone coin : score 1` -- e ela vira pontos de spawn, checkpoints, linhas de chegada, moedas e modos de jogo inteiros. [Comece com o Studio →](/pt/studio/overview/)
+  </Card>
+  <Card title="Código: a API gdmp" icon="seti:javascript">
+    Scripts de servidor e de cliente em JavaScript: jogadores, zonas, estado compartilhado, sons, seus próprios sprites, interface, dados salvos. [Como os scripts funcionam →](/pt/scripting/overview/)
+  </Card>
+  <Card title="Construam juntos" icon="rocket">
+    O modo Construir abre o editor do Geometry Dash na sua fase, e seus amigos editam a mesma fase ao vivo com você. [Construir com o editor do GD →](/pt/start/build/)
+  </Card>
+  <Card title="Publique e ganhe" icon="star">
+    Coloque no GDMP com uma página, miniaturas e um vídeo. Venda passes de jogo e produtos por Gemas e fique com 70%. [Publicar e ganhar →](/pt/publish/package/)
+  </Card>
+</CardGrid>
+
+## Populares
+
+<CardGrid>
+  <LinkCard title="Zonas" description="Checkpoints, chegadas, moedas, armadilhas, lojas: todas as ações de zona." href="/pt/studio/zones/" />
+  <LinkCard title="Seu primeiro script" description="Um jogo de moedas em 40 linhas de JavaScript." href="/pt/scripting/first-script/" />
+  <LinkCard title="Salvar dados" description="Guarde o progresso dos jogadores e os rankings entre sessões." href="/pt/scripting/data/" />
+  <LinkCard title="gdmp.sprites" description="Suas próprias imagens e animações, desenhadas pelo motor do GD." href="/pt/reference/sprites/" />
+</CardGrid>

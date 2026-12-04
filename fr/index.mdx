@@ -1,0 +1,44 @@
+---
+title: "GDMP Creators"
+description: "Crée des expériences multijoueur sur des niveaux de Geometry Dash : sans code avec les objets Studio, ou en JavaScript quand tu veux aller plus loin."
+template: splash
+hero:
+  title: "Rends Geometry Dash multijoueur"
+  tagline: "Construis le niveau dans l'éditeur de Geometry Dash. Ajoute les règles avec les objets Studio (sans code) ou en JavaScript. Publie-le sur GDMP et joue-y avec tout le monde."
+  actions:
+    - text: "Crée ta première expérience"
+      link: /fr/start/first-experience/
+      icon: right-arrow
+      variant: primary
+    - text: "Référence de l’API"
+      link: /fr/reference/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Choisis ton chemin
+
+<CardGrid>
+  <Card title="Sans code : les objets Studio" icon="puzzle">
+    Écris une ligne dans un objet texte -- `gdmp game race`, `gdmp zone coin : score 1` -- et elle devient points d'apparition, checkpoints, lignes d'arrivée, pièces et modes de jeu entiers. [Commencer avec Studio →](/fr/studio/overview/)
+  </Card>
+  <Card title="Code : l'API gdmp" icon="seti:javascript">
+    Scripts serveur et client en JavaScript : joueurs, zones, état partagé, sons, tes propres sprites, interface, sauvegarde de données. [Comment marchent les scripts →](/fr/scripting/overview/)
+  </Card>
+  <Card title="Construisez ensemble" icon="rocket">
+    Le mode Construction ouvre l'éditeur de Geometry Dash sur ton niveau, et tes amis modifient le même niveau en direct avec toi. [Construire avec l'éditeur de GD →](/fr/start/build/)
+  </Card>
+  <Card title="Publie et gagne" icon="star">
+    Mets-le sur GDMP avec une page, des miniatures et une vidéo. Vends des pass de jeu et des produits contre des Gemmes et garde 70 %. [Publier et gagner →](/fr/publish/package/)
+  </Card>
+</CardGrid>
+
+## Populaires
+
+<CardGrid>
+  <LinkCard title="Zones" description="Checkpoints, arrivées, pièces, pièges, boutiques : toutes les actions de zone." href="/fr/studio/zones/" />
+  <LinkCard title="Ton premier script" description="Un jeu de pièces en 40 lignes de JavaScript." href="/fr/scripting/first-script/" />
+  <LinkCard title="Sauvegarder des données" description="Garde la progression des joueurs et les classements entre les sessions." href="/fr/scripting/data/" />
+  <LinkCard title="gdmp.sprites" description="Tes propres images et animations, dessinées par le moteur de GD." href="/fr/reference/sprites/" />
+</CardGrid>

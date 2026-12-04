@@ -1,0 +1,44 @@
+---
+title: "GDMP Creators"
+description: "Crea esperienze multiplayer sui livelli di Geometry Dash: senza codice con gli oggetti Studio, o in JavaScript quando vuoi di più."
+template: splash
+hero:
+  title: "Rendi Geometry Dash multiplayer"
+  tagline: "Costruisci il livello nell'editor di Geometry Dash. Aggiungi le regole con gli oggetti Studio (senza codice) o in JavaScript. Pubblicalo su GDMP e giocalo con tutti."
+  actions:
+    - text: "Crea la tua prima esperienza"
+      link: /it/start/first-experience/
+      icon: right-arrow
+      variant: primary
+    - text: "Riferimento API"
+      link: /it/reference/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Scegli la tua strada
+
+<CardGrid>
+  <Card title="Senza codice: oggetti Studio" icon="puzzle">
+    Scrivi una riga in un oggetto di testo -- `gdmp game race`, `gdmp zone coin : score 1` -- e diventa punti di spawn, checkpoint, traguardi, monete e intere modalità di gioco. [Inizia con Studio →](/it/studio/overview/)
+  </Card>
+  <Card title="Codice: l'API gdmp" icon="seti:javascript">
+    Script server e client in JavaScript: giocatori, zone, stato condiviso, suoni, i tuoi sprite, interfaccia, dati salvati. [Come funzionano gli script →](/it/scripting/overview/)
+  </Card>
+  <Card title="Costruite insieme" icon="rocket">
+    La modalità Costruisci apre l'editor di Geometry Dash sul tuo livello, e i tuoi amici modificano lo stesso livello dal vivo con te. [Costruire con l'editor di GD →](/it/start/build/)
+  </Card>
+  <Card title="Pubblica e guadagna" icon="star">
+    Mettilo su GDMP con una pagina, miniature e un video. Vendi pass di gioco e prodotti in Gemme e tieni il 70%. [Pubblica e guadagna →](/it/publish/package/)
+  </Card>
+</CardGrid>
+
+## Popolari
+
+<CardGrid>
+  <LinkCard title="Zone" description="Checkpoint, traguardi, monete, trappole, negozi: tutte le azioni delle zone." href="/it/studio/zones/" />
+  <LinkCard title="Il tuo primo script" description="Un gioco di monete in 40 righe di JavaScript." href="/it/scripting/first-script/" />
+  <LinkCard title="Salvare i dati" description="Conserva i progressi dei giocatori e le classifiche tra le sessioni." href="/it/scripting/data/" />
+  <LinkCard title="gdmp.sprites" description="Le tue immagini e animazioni, disegnate dal motore di GD." href="/it/reference/sprites/" />
+</CardGrid>

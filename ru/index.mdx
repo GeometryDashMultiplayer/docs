@@ -1,0 +1,44 @@
+---
+title: "GDMP Creators"
+description: "Создавайте мультиплеерные опыты на уровнях Geometry Dash: без кода с объектами Studio или на JavaScript, когда нужно больше."
+template: splash
+hero:
+  title: "Сделайте Geometry Dash мультиплеерным"
+  tagline: "Постройте уровень в редакторе самого Geometry Dash. Добавьте правила объектами Studio (без кода) или на JavaScript. Опубликуйте в GDMP и играйте со всеми."
+  actions:
+    - text: "Создайте первый опыт"
+      link: /ru/start/first-experience/
+      icon: right-arrow
+      variant: primary
+    - text: "Справочник API"
+      link: /ru/reference/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Выберите путь
+
+<CardGrid>
+  <Card title="Без кода: объекты Studio" icon="puzzle">
+    Напишите строку в текстовом объекте -- `gdmp game race`, `gdmp zone coin : score 1` -- и она станет точками появления, чекпоинтами, финишем, монетами и целыми игровыми режимами. [Начать со Studio →](/ru/studio/overview/)
+  </Card>
+  <Card title="Код: API gdmp" icon="seti:javascript">
+    Серверные и клиентские скрипты на JavaScript: игроки, зоны, общее состояние, звуки, свои спрайты, интерфейс, сохранение данных. [Как работают скрипты →](/ru/scripting/overview/)
+  </Card>
+  <Card title="Стройте вместе" icon="rocket">
+    Режим строительства открывает редактор Geometry Dash на вашем уровне, и друзья редактируют тот же уровень вместе с вами вживую. [Строительство в редакторе GD →](/ru/start/build/)
+  </Card>
+  <Card title="Публикуйте и зарабатывайте" icon="star">
+    Выложите в GDMP со страницей, миниатюрами и видео. Продавайте игровые пропуски и товары за Гемы и получайте 70%. [Публикация и доход →](/ru/publish/package/)
+  </Card>
+</CardGrid>
+
+## Популярное
+
+<CardGrid>
+  <LinkCard title="Зоны" description="Чекпоинты, финиш, монеты, ловушки, магазины: все действия зон." href="/ru/studio/zones/" />
+  <LinkCard title="Ваш первый скрипт" description="Игра с монетами в 40 строках JavaScript." href="/ru/scripting/first-script/" />
+  <LinkCard title="Сохранение данных" description="Храните прогресс игроков и рейтинги между сеансами." href="/ru/scripting/data/" />
+  <LinkCard title="gdmp.sprites" description="Ваши картинки и анимации, нарисованные движком GD." href="/ru/reference/sprites/" />
+</CardGrid>

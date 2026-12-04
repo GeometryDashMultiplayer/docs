@@ -1,0 +1,50 @@
+---
+title: "소개"
+description: "GDMP 경험이 무엇인지, 그리고 만드는 두 가지 방법."
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import Clip from '../../../../components/Clip.astro';
+
+GDMP는 Geometry Dash 레벨을 **멀티플레이어 경험**으로 바꿔요: 레이스, 서바이벌, 코인 러시, 술래잡기, 협동 탈출, 농장 게임. **Geometry Dash 에디터**로 레벨을 만들면, 플레이어들이 GDMP 런처에서 들어와 함께 플레이해요.
+
+<Clip src="/media/01-editor-tour.mp4" poster="/media/01-editor-tour.jpg"
+  caption="Geometry Dash 에디터 속 완성된 멀티플레이어 레벨 (Floor 13)." />
+
+## 규칙을 더하는 두 가지 방법
+
+<CardGrid>
+  <Card title="스튜디오 오브젝트 (코드 없이)" icon="puzzle">
+    레벨에 두는 텍스트 오브젝트로, 텍스트가 `gdmp`로 시작해요. 스폰 지점, 체크포인트, 결승선, 점수 존, 그리고 라운드·카운트다운·결과가 있는 게임 모드 전체가 돼요.
+  </Card>
+  <Card title="스크립트 (JavaScript)" icon="seti:javascript">
+    나만의 규칙이 필요할 때: 서버 스크립트가 무슨 일이 일어날지 정하고, 클라이언트 스크립트가 각 플레이어 화면에 UI와 효과를 그려요. 모든 것은 전역 변수 하나, `gdmp`를 거쳐요.
+  </Card>
+</CardGrid>
+
+둘을 동시에 쓸 수도 있어요: 스크립트가 스튜디오 존을 듣고 스튜디오 게임의 상태를 읽을 수 있어요.
+
+## 만드는 것: 패키지
+
+완성된 경험은 **패키지**, 즉 다음이 든 폴더예요:
+
+- `manifest.json` -- 이름, 버전, 제작자, 스크립트가 쓸 수 있는 것;
+- 레벨 (`world/main.gdl`)과 월드 문서 (`world/main.gdw`);
+- 선택으로 스크립트 (`scripts/server/main.js`, `scripts/client/main.js`), 웹 UI (`ui/`), 그림과 사운드, 상점 (`store.json`).
+
+런처가 패키지를 만들고 업데이트해 줘요. 코드 없이 만드는 크리에이터는 파일을 직접 고칠 일이 없어요. [패키지에 대한 모든 것 →](/ko/publish/package/)
+
+## 아이디어에서 플레이어까지
+
+<Steps>
+
+1. 런처에서 템플릿 (레이스, 서바이벌, 코인 러시, 빈 템플릿)으로 경험을 **만드세요**.
+2. Geometry Dash 에디터에서 혼자 또는 친구들과 실시간으로 레벨을 **빌드하세요**.
+3. 에디터에서 클릭 한 번으로 **테스트하세요**: 플레이어로 직접 플레이해요.
+4. 페이지, 썸네일, 동영상과 함께 GDMP에 **게시하세요**. 원하면 상점도요.
+
+</Steps>
+
+:::tip[좌표]
+GDMP의 모든 것은 Geometry Dash 레벨 단위를 써요: **30단위 = 블록 하나**, 바닥 줄에 서 있는 플레이어는 `y = 105`에 있어요.
+:::

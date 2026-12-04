@@ -1,0 +1,50 @@
+---
+title: "Introdução"
+description: "O que é uma experiência do GDMP e as duas formas de criar uma."
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import Clip from '../../../../components/Clip.astro';
+
+O GDMP transforma fases do Geometry Dash em **experiências multiplayer**: uma corrida, um jogo de sobrevivência, uma corrida de moedas, um pega-pega, uma fuga cooperativa, um jogo de fazenda. Você constrói a fase no **próprio editor do Geometry Dash**, e os jogadores entram pelo launcher do GDMP e jogam juntos.
+
+<Clip src="/media/01-editor-tour.mp4" poster="/media/01-editor-tour.jpg"
+  caption="Uma fase multiplayer completa (Floor 13) no editor do Geometry Dash." />
+
+## Duas formas de adicionar as regras
+
+<CardGrid>
+  <Card title="Objetos do Studio (sem código)" icon="puzzle">
+    Objetos de texto que você coloca na fase, com texto começando por `gdmp`. Eles viram pontos de spawn, checkpoints, linhas de chegada, zonas de pontuação e modos de jogo inteiros com rodadas, contagem regressiva e resultados.
+  </Card>
+  <Card title="Scripts (JavaScript)" icon="seti:javascript">
+    Quando você quer suas próprias regras: um script de servidor decide o que acontece, um script de cliente desenha a interface e os efeitos na tela de cada jogador. Tudo passa por uma global, `gdmp`.
+  </Card>
+</CardGrid>
+
+Dá para usar os dois ao mesmo tempo: um script pode ouvir suas zonas do Studio e ler o estado do jogo do Studio.
+
+## O que você cria: um pacote
+
+Uma experiência pronta é um **pacote**, uma pasta com:
+
+- `manifest.json` -- nome, versão, criador e o que os scripts podem usar;
+- a fase (`world/main.gdl`) e o documento do mundo (`world/main.gdw`);
+- opcionalmente scripts (`scripts/server/main.js`, `scripts/client/main.js`), uma interface web (`ui/`), imagens e sons, e uma loja (`store.json`).
+
+O launcher cria e atualiza o pacote para você; um criador sem código nunca edita um arquivo à mão. [Tudo sobre o pacote →](/pt/publish/package/)
+
+## Da ideia aos jogadores
+
+<Steps>
+
+1. **Crie** uma experiência a partir de um modelo no launcher (Corrida, Sobrevivência, Corrida de moedas ou Vazia).
+2. **Construa** a fase no editor do Geometry Dash, sozinho ou com amigos ao vivo.
+3. **Teste** com um clique pelo editor: você joga como jogador.
+4. **Publique** no GDMP com uma página, miniaturas e um vídeo, e se quiser uma loja.
+
+</Steps>
+
+:::tip[Coordenadas]
+Tudo no GDMP usa as unidades de fase do Geometry Dash: **30 unidades = um bloco**, e um jogador em pé na fileira do chão está em `y = 105`.
+:::

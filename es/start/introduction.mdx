@@ -1,0 +1,50 @@
+---
+title: "Introducción"
+description: "Qué es una experiencia de GDMP y las dos formas de crearla."
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import Clip from '../../../../components/Clip.astro';
+
+GDMP convierte niveles de Geometry Dash en **experiencias multijugador**: una carrera, un juego de supervivencia, una fiebre de monedas, un pilla-pilla, una huida cooperativa, un juego de granja. Construyes el nivel en el **propio editor de Geometry Dash**, y los jugadores entran desde el launcher de GDMP y lo juegan juntos.
+
+<Clip src="/media/01-editor-tour.mp4" poster="/media/01-editor-tour.jpg"
+  caption="Un nivel multijugador completo (Floor 13) en el editor de Geometry Dash." />
+
+## Dos formas de añadir las reglas
+
+<CardGrid>
+  <Card title="Objetos de Studio (sin código)" icon="puzzle">
+    Objetos de texto que colocas en el nivel y cuyo texto empieza por `gdmp`. Se convierten en puntos de aparición, puntos de control, metas, zonas de puntuación y modos de juego completos con rondas, cuenta atrás y resultados.
+  </Card>
+  <Card title="Scripts (JavaScript)" icon="seti:javascript">
+    Cuando quieres tus propias reglas: un script de servidor decide qué pasa, un script de cliente dibuja la interfaz y los efectos en la pantalla de cada jugador. Todo pasa por una variable global, `gdmp`.
+  </Card>
+</CardGrid>
+
+Puedes usar las dos a la vez: un script puede escuchar tus zonas de Studio y leer el estado del juego de Studio.
+
+## Lo que creas: un paquete
+
+Una experiencia terminada es un **paquete**, una carpeta con:
+
+- `manifest.json` -- su nombre, versión, creador y lo que pueden usar sus scripts;
+- el nivel (`world/main.gdl`) y el documento del mundo (`world/main.gdw`);
+- opcionalmente scripts (`scripts/server/main.js`, `scripts/client/main.js`), una interfaz web (`ui/`), imágenes y sonidos, y una tienda (`store.json`).
+
+El launcher crea y actualiza el paquete por ti; un creador sin código nunca edita un archivo a mano. [Todo sobre el paquete →](/es/publish/package/)
+
+## Del idea a los jugadores
+
+<Steps>
+
+1. **Crea** una experiencia a partir de una plantilla en el launcher (Carrera, Supervivencia, Fiebre de monedas o Vacía).
+2. **Construye** el nivel en el editor de Geometry Dash, solo o con amigos en directo.
+3. **Pruébalo** con un clic desde el editor: lo juegas como un jugador.
+4. **Publícalo** en GDMP con una página, miniaturas y un vídeo, y si quieres una tienda.
+
+</Steps>
+
+:::tip[Coordenadas]
+Todo en GDMP usa las unidades de nivel de Geometry Dash: **30 unidades = un bloque**, y un jugador de pie en la fila del suelo está en `y = 105`.
+:::

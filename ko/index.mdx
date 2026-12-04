@@ -1,0 +1,44 @@
+---
+title: "GDMP Creators"
+description: "Geometry Dash 레벨로 멀티플레이어 경험을 만드세요: 스튜디오 오브젝트로 코드 없이, 더 원하면 JavaScript로."
+template: splash
+hero:
+  title: "Geometry Dash를 멀티플레이어로"
+  tagline: "Geometry Dash 에디터로 레벨을 만드세요. 스튜디오 오브젝트 (코드 없이) 또는 JavaScript로 규칙을 더하세요. GDMP에 게시하고 모두와 함께 플레이하세요."
+  actions:
+    - text: "첫 번째 경험 만들기"
+      link: /ko/start/first-experience/
+      icon: right-arrow
+      variant: primary
+    - text: "API 레퍼런스"
+      link: /ko/reference/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## 길을 고르세요
+
+<CardGrid>
+  <Card title="코드 없이: 스튜디오 오브젝트" icon="puzzle">
+    텍스트 오브젝트에 한 줄을 쓰면 -- `gdmp game race`, `gdmp zone coin : score 1` -- 스폰 지점, 체크포인트, 결승선, 코인, 게임 모드 전체가 돼요. [스튜디오로 시작하기 →](/ko/studio/overview/)
+  </Card>
+  <Card title="코드: gdmp API" icon="seti:javascript">
+    JavaScript로 쓰는 서버·클라이언트 스크립트: 플레이어, 존, 공유 상태, 사운드, 나만의 스프라이트, UI, 데이터 저장. [스크립트 작동 방식 →](/ko/scripting/overview/)
+  </Card>
+  <Card title="함께 만들기" icon="rocket">
+    빌드 모드는 내 레벨에서 Geometry Dash 에디터를 열고, 친구들이 같은 레벨을 실시간으로 함께 편집해요. [GD 에디터로 만들기 →](/ko/start/build/)
+  </Card>
+  <Card title="게시하고 수익 얻기" icon="star">
+    페이지, 썸네일, 동영상과 함께 GDMP에 올리세요. 게임 패스와 상품을 젬으로 팔고 70%를 가져가요. [게시하고 수익 얻기 →](/ko/publish/package/)
+  </Card>
+</CardGrid>
+
+## 인기
+
+<CardGrid>
+  <LinkCard title="존" description="체크포인트, 결승선, 코인, 함정, 상점: 모든 존 동작." href="/ko/studio/zones/" />
+  <LinkCard title="첫 번째 스크립트" description="JavaScript 40줄로 만드는 코인 게임." href="/ko/scripting/first-script/" />
+  <LinkCard title="데이터 저장" description="플레이어의 진행도와 순위표를 세션 사이에 보관해요." href="/ko/scripting/data/" />
+  <LinkCard title="gdmp.sprites" description="GD 엔진이 그리는 나만의 그림과 애니메이션." href="/ko/reference/sprites/" />
+</CardGrid>
