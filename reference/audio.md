@@ -6,6 +6,10 @@ description: "Sounds: your files, GD's SFX library and GD's own game sounds."
 <!-- Made from the GDMP API spec by the GDMP team (website/scripts/sync-docs.mjs). Fixes welcome: the team carries them into the spec. -->
 **Since API level 90.**
 
+:::tip[Find a sound]
+Listen to every sound of Geometry Dash’s SFX library and copy its id on [Sounds and music](/studio/sounds/).
+:::
+
 
 Sounds on the players' PCs, played by **GDMP's own mixer** (not GD's audio engine), at the player's GD **SFX volume**
 (the slider as it was when the session started). A client plays on its own PC; the server sends a request to one player

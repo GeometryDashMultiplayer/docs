@@ -1,0 +1,33 @@
+---
+title: Sounds and music
+description: Listen to Geometry Dash's sound effect library and music library, and copy the id to use in your level or your scripts.
+tableOfContents: false
+---
+
+import SoundLibrary from '../../../components/SoundLibrary.astro';
+
+Every sound in **Geometry Dash's SFX library** and every song in its **music library**, in one place. Pick a folder or
+search, press the play button to listen, and press a sound's **#id** to copy it.
+
+<SoundLibrary />
+
+## Using a sound effect
+
+- **In the level (no code):** place GD's own **SFX trigger** and pick the sound in its library, or type its id. Every
+  player hears it; Geometry Dash downloads the sound when the level needs it.
+- **From a script:** `gdmp.audio.play({ sfx: 4395 })` ([gdmp.audio](/reference/audio/)). A script plays a sound only
+  if it is **already on the player's PC**. The ones marked **Every GD** come with Geometry Dash, so every player has
+  them: turn on **Only sounds every player has** to see just those. Any other library sound is there only once the
+  player's Geometry Dash has downloaded it (for example because a level used it).
+
+## Using a song
+
+Open your level in Build, then **Level Settings → Song**, and pick it in Geometry Dash's **music library**: search for
+its name, or its id. Every player gets the level's song from Geometry Dash, like in any GD level.
+[Music, HUD and level tips](/studio/level-tips/) has more on music in GDMP.
+
+:::note[Whose sounds these are]
+The sounds and songs belong to their creators (the credits are under each list and on each artist's link), and are
+licensed for use in Geometry Dash levels. They play here from Geometry Dash's own library servers. Use them through
+Geometry Dash, by id, as above; don't copy the files into your package.
+:::
