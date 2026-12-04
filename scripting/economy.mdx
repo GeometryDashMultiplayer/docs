@@ -6,8 +6,11 @@ description: Gems, game passes and developer products -- with a zone or a script
 GDMP has one currency, **Gems**. Players buy Gems in the launcher and spend them in experiences. You sell two kinds of
 things:
 
-- a **game pass**: bought once, owned forever (VIP, a skin, a second life...);
-- a **developer product**: bought again and again (a skip, a power-up, coins...). Your server script grants it.
+- a **game pass**: bought once, owned forever (a VIP lounge, a skin, a trail, an extra area to explore...);
+- a **developer product**: bought again and again (confetti, a pet treat, seeds in a co-op farm...). Your server script
+  grants it.
+
+Whatever you sell follows the [store rules](#store-rules): **no pay-to-win**.
 
 You keep **70%** of every sale, credited to your Gems as you sell (Gems page → Creator earnings).
 
@@ -17,12 +20,35 @@ In the launcher: open your experience → **Store** → **Create a store / Edit 
 (`vip`, `skip`: what your level and scripts use), a name, a price in Gems and a description.
 
 - **Save to package** writes `store.json` in your package.
-- **Save and publish** puts it on sale on GDMP (you must be signed in; the first account that publishes an
-  experience's store owns it).
+- **Save and publish** sends it to GDMP (you must be signed in; the first account that publishes an experience's store
+  owns it). **New and changed items go on sale once GDMP staff have checked them** against the store rules; until
+  then only you see them, marked *Waiting for review*. A new price doesn't need a new check; a new name or description
+  does. You get a notification with the decision.
 
 ```json title="store.json"
 { "items": [ { "id": "vip", "kind": "pass", "name": "VIP", "description": "The lounge, forever.", "price": 100 } ] }
 ```
+
+## Store rules
+
+Players must be able to trust that **Gems never buy a win**. Every item follows these rules; GDMP checks new and
+changed items before they go on sale, and can take an item off sale later if it breaks them. A decision always names
+the rule.
+
+1. **S1 · No paid advantage.** Nothing you sell may help its owner beat other players: no extra speed, lives, points,
+   power, time or shortcuts in anything players compete in (races, rounds, scores, PvP, leaderboards).
+2. **S2 · No random rewards.** Everyone who buys an item gets the same thing: no loot boxes or mystery prizes.
+3. **S3 · Say what it does.** The name and description tell players exactly what they get.
+4. **S4 · It must exist.** What you sell must be in your experience when someone buys it.
+5. **S5 · For everyone.** Items follow the content rules of the [asset guidelines](/publish/asset-guidelines/): all ages,
+   no false "free" and no fake prices (**S6**), nothing that belongs to someone else (**S7**).
+
+**Fine to sell:**
+
+- **Looks**: hats, skins, trails, colours, name effects, emotes, confetti.
+- **Things to do**: a private area, a mini-game, extra levels, a pet.
+- **Boosts in solo or co-op play** where nobody is ranked against anyone else (double harvest in a co-op farm is fine;
+  double speed in a race is not).
 
 ## Sell with no code
 
