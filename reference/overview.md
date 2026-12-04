@@ -48,6 +48,8 @@ declares (`"capabilities": [...]`; Studio objects add what they need by themselv
 | `gdmp.player` | | ✓ | | `playerControl` |
 | `gdmp.ui` | | ✓ | ✓ | `nativeUI` |
 | `gdmp.web` | | ✓ | ✓ | `webUI` (and CEF on) |
+| `gdmp.voice` (level 122) | ✓ (channels, mutes) | ✓ (who speaks, volumes) | | `voice` |
+| `gdmp.console` (level 120) | | ✓ | | — |
 
 A name that is not there is `undefined`. Test for it: `if (gdmp.economy) ...`.
 
