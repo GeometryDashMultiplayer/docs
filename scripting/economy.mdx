@@ -1,0 +1,59 @@
+---
+title: Selling things
+description: Gems, game passes and developer products -- with a zone or a script. You keep 70%.
+---
+
+GDMP has one currency, **Gems**. Players buy Gems in the launcher and spend them in experiences. You sell two kinds of
+things:
+
+- a **game pass**: bought once, owned forever (VIP, a skin, a second life...);
+- a **developer product**: bought again and again (a skip, a power-up, coins...). Your server script grants it.
+
+You keep **70%** of every sale, credited to your Gems as you sell (Gems page → Creator earnings).
+
+## Set up your store
+
+In the launcher: open your experience → **Store** → **Create a store / Edit store**. Each item has a kind, an id
+(`vip`, `skip`: what your level and scripts use), a name, a price in Gems and a description.
+
+- **Save to package** writes `store.json` in your package.
+- **Save and publish** puts it on sale on GDMP (you must be signed in; the first account that publishes an
+  experience's store owns it).
+
+```json title="store.json"
+{ "items": [ { "id": "vip", "kind": "pass", "name": "VIP", "description": "The lounge, forever.", "price": 100 } ] }
+```
+
+## Sell with no code
+
+A zone with `buy <item>` asks the player who walks in:
+
+```text
+gdmp zone shop1 w=40 h=90 cooldown=6 : buy vip
+```
+
+## Sell with a script
+
+```js title="scripts/server/main.js"
+gdmp.economy.promptPurchase(playerId, "vip");            // GDMP asks the player (the store's name and price)
+gdmp.economy.ownsPass(playerId, "vip");                  // true / false
+gdmp.economy.onAccount((playerId, account) => { /* the hub vouched for who they are: account.passes */ });
+gdmp.economy.onPassPurchased((playerId, passId) => { /* open the lounge */ });
+gdmp.economy.onProductPurchased(p => {                   // p = {receipt, playerId, itemId, name, price}
+  if (p.itemId !== "skip") return false;                 // not granted: offered again next time
+  gdmp.players.teleport(p.playerId, 780, 105);
+  return true;                                           // GRANTED: never delivered again
+});
+```
+
+A client script can ask for its own player: `gdmp.economy.promptPurchase("vip")`.
+
+## Who decides what
+
+- The purchase prompt is **GDMP's**, drawn above everything your experience draws, with the price from the store. A
+  script can ask for a prompt, never answer it or change a price.
+- The player's launcher pays; the game server only learns about a purchase from the hub.
+- A developer product your script does not grant (returns `false`) stays with the hub and is delivered again the next
+  time that player joins.
+
+The economy needs the `net` capability (a Studio level already has it). Full list: [gdmp.economy](/reference/economy/).

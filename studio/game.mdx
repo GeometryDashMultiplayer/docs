@@ -1,0 +1,58 @@
+---
+title: Game rules
+description: "gdmp game: turn the level into a game with rounds -- race, survival, score or free play."
+---
+
+import Clip from '../../../components/Clip.astro';
+
+```text
+gdmp game <race|survival|score|free> [time=<s>] [min=<n>] [countdown=<s>] [results=<s>] [rounds=<n>]
+```
+
+One per level. It turns the level into a game with **rounds**:
+
+1. waiting for `min` players;
+2. a **countdown**, with everyone placed on a spawn point and frozen;
+3. **playing**;
+4. **results**;
+5. the next round.
+
+The Kit Demo below is only Studio objects, no code: `gdmp game race min=2 countdown=2 results=4`, two spawn points, a
+welcome zone, a checkpoint and a finish.
+
+<Clip src="/media/studio-race-run.mp4" poster="/media/studio-race-run.jpg" caption="Round 1: the welcome message, the checkpoint, the finish (1st)." />
+
+## Modes
+
+| Mode | How a round is won | Ends when |
+|---|---|---|
+| `race` | the first player to touch a `finish` zone | everyone finished, or time ran out |
+| `survival` | the last player standing (anyone who dies or touches a `kill` zone is out) | one player is left |
+| `score` | the most points (from `score` zones) | time runs out (60 s by default) |
+| `free` | (no rounds) | never; spawn points, checkpoints and zones only |
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `time=` | seconds per round (0 = no limit) |
+| `min=` | players needed to start (1 = you can practise alone) |
+| `countdown=` | seconds, 0..30 |
+| `results=` | seconds the results stay up, 1..60 |
+| `rounds=` | how many rounds, then the game is over (0 = forever) |
+
+```text
+gdmp game race time=120 min=2
+gdmp game survival min=3 countdown=5
+gdmp game score time=90 rounds=3
+```
+
+## The HUD
+
+A level with game rules, scores or messages gets GDMP's HUD automatically, in Geometry Dash's own font:
+
+- the round and the timer, at the top;
+- the countdown, messages and results, in the middle;
+- the scoreboard or finishing order, at the top right.
+
+<Clip src="/media/studio-race-results.mp4" poster="/media/studio-race-results.jpg" caption="The second player finishes, the round is over (the winner and the order at the top), and round 2 counts down." />

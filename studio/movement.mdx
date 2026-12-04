@@ -1,0 +1,55 @@
+---
+title: Free movement
+description: "gdmp move: top-down games where players walk in all four directions."
+---
+
+import Clip from '../../../components/Clip.astro';
+
+```text
+gdmp move <free|platformer> [speed=<blocks per second>] [w=<width> h=<height>]
+```
+
+**`gdmp move free`** lets players walk in **all four directions**, like a top-down game (a farm, a town, a dungeon
+seen from above): W / S or the arrows move up and down, A / D left and right. There is no gravity and no jumping;
+Geometry Dash's own collisions, hazards and camera still work, so walls stop players and spikes still kill.
+
+<div class="clip-pair">
+<Clip src="/media/move-off.mp4" poster="/media/move-off.jpg" caption="Off (Geometry Dash's own platformer): gravity, W and Space jump." />
+<Clip src="/media/move-free.mp4" poster="/media/move-free.jpg" caption="gdmp move free: W / A / S / D walk in every direction." />
+</div>
+
+## The whole level, or an area
+
+- **Without `w=` / `h=`** it is the movement of the **whole level** (one per level). The quickest way: in Build, open
+  the GDMP menu (ESC) and press **Free Movement (on / off)**. It adds or removes `gdmp move free` for you (left of the
+  start, outside the level). Then **Save to Package**.
+- **With `w=` and `h=`** it is an **area** (centred on the text, like a zone): inside it players move this way,
+  outside it they move the level's way. A dungeon you walk around in, with a platformer section in between, is two
+  objects:
+
+```text
+gdmp move free
+gdmp move platformer w=600 h=300
+```
+
+## A whole game on it
+
+**Meadow**, GDMP's farming game, is one level with `gdmp move free`: players walk around the farm, the town and the
+woods, seen from above.
+
+<Clip src="/media/meadow-walk.mp4" poster="/media/meadow-walk.jpg" caption="Meadow: free movement, with the game's own screens on top." />
+
+## Details
+
+- `speed=` is the walking speed in every direction: 0.5 to 40 blocks per second. The default is GD's own walking
+  speed, 10.39. Diagonals are evened out: W + D walks as fast as W alone, not faster.
+- The icon stays upright and waddles a little while it walks (no spinning). Game-mode portals still work: the ship,
+  ball, UFO, robot and spider walk the same way and hold their height when you stop.
+- Walking leaves Geometry Dash's own dust behind the player, in the player's colour, in every direction.
+- **Walls**: build them from GD's solid blocks. Pure decoration (a coloured square, bushes, grass) is walked through.
+
+## From a script
+
+Scripts can do the same per player: `gdmp.player.setMovement("free")` on the client,
+`gdmp.players.setMovement(id, "free", { speed: 6 })` on the server. The keys `"interact"` (E), `"use"` (F),
+`"up"` / `"down"` and `"slot1"`..`"slot9"` reach [`gdmp.input.onButton`](/reference/input/).

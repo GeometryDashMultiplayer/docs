@@ -1,0 +1,39 @@
+---
+title: Build with GD's editor
+description: Build mode opens Geometry Dash's own editor on your level, and friends can edit it live with you.
+---
+
+import Clip from '../../../components/Clip.astro';
+
+Select your experience in the launcher and press **Build**. Geometry Dash's own editor opens with your level.
+
+- **Everything GD's editor can do works**: objects, triggers, colours, level settings.
+- **Build together**: other builders who join the same Build session edit **the same level live**.
+- **ESC** opens the GDMP Build menu.
+
+<Clip src="/media/02-build-blocks.mp4" poster="/media/02-build-blocks.jpg"
+  caption="Build mode is Geometry Dash's own editor: blocks, spikes and triggers work as they always do." />
+
+## The Build menu (ESC)
+
+![The GDMP Build menu over Geometry Dash's editor: Resume Editing, Save to Package, Test, Free Movement, Settings, Return to Launcher](../_assets/shots/build-menu.png)
+
+Each button has a key, shown on its right: **S** saves, **T** tests, **M** switches free movement, **i** opens the
+settings, **ESC** goes back to editing.
+
+| Button | What it does |
+|---|---|
+| **Save to Package** | writes the level into your package, and checks your Studio objects: it tells you what is wrong, in plain words |
+| **Test (save and play)** | saves, then plays your experience as a player (the launcher hosts a local server). When you **Return to Launcher** from that game, Build opens again, so testing is one click away |
+| **Free Movement (on / off)** | adds or removes `gdmp move free` for the whole level ([free movement](/studio/movement/)) |
+| **Settings → Attempt counter** | shows or hides GD's "Attempt N" text in your level |
+| **Return to Launcher** | ends the session |
+
+:::note[Your GD save is safe]
+GDMP never writes Geometry Dash's own save. Your **package** is the source of truth for the level.
+:::
+
+## Adding the rules
+
+Place [Studio objects](/studio/overview/) in the level (text objects whose text starts with `gdmp`), or write
+[scripts](/scripting/overview/). Then **Save to Package**.

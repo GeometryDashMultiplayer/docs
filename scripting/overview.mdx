@@ -1,0 +1,73 @@
+---
+title: How scripts work
+description: Server, client and build scripts, capabilities, and the rules every gdmp call follows.
+---
+
+import Clip from '../../../components/Clip.astro';
+
+GDMP experiences run **sandboxed JavaScript** (V8) with one global, `gdmp`. A script has no file or network access and
+cannot run code it receives from the network; everything it can do goes through `gdmp`.
+
+<Clip src="/media/03-script.mp4" poster="/media/03-script.jpg"
+  caption="Neon Tag's server script: touch a player to pass IT." />
+
+## Three scripts
+
+A package has up to three scripts, each optional:
+
+| Script | Runs on | Typical use |
+|---|---|---|
+| **server** (`scripts/server/main.js`) | the game server | the rules: authoritative, sees every player |
+| **client** (`scripts/client/main.js`) | every player's game, in Play | UI, local effects, this player's input |
+| **build** (`scripts/build/main.js`) | the creator's game, in Build | tools that edit the level |
+
+:::tip[Who decides?]
+Put the **rules** in the server script: it is the one every player trusts. A client script only sees and draws for
+its own player, and a player could change what runs on their own PC.
+:::
+
+## Capabilities
+
+The manifest's `"capabilities"` list says what the scripts may use. A name that is not granted is simply
+`undefined`, so test for it: `if (gdmp.economy) { ... }`.
+
+| Namespace | Server | Play client | Build client | Capability |
+|---|---|---|---|---|
+| `gdmp.version`, `gdmp.log`, `gdmp.time` | ✓ | ✓ | ✓ | — |
+| `gdmp.players` (queries, events) | ✓ | ✓ | ✓ | `players` |
+| `gdmp.players.respawn/teleport/freeze/setVisible` | ✓ | | | `playerControl` + `net` + `players` |
+| `gdmp.nametags` | ✓ | | | `playerControl` + `net` + `players` |
+| `gdmp.net`, `gdmp.state` | ✓ | ✓ | | `net` |
+| `gdmp.zones` | ✓ | ✓ | | `players` |
+| `gdmp.players.onTouch` and friends | ✓ | ✓ | | `players` |
+| `gdmp.audio` | ✓ (sends) | ✓ (plays) | | `net` + `players` on the server; nothing on a client |
+| `gdmp.economy` | ✓ (full) | ✓ (`promptPurchase`) | | `net` |
+| `gdmp.data` | ✓ | | | `data` |
+| `gdmp.sprites` | | ✓ | | `nativeUI` |
+| `gdmp.world` (read) | | ✓ | ✓ | `world` |
+| `gdmp.world.create/update/remove`, `gdmp.build` | | | ✓ | `worldWrite` |
+| `gdmp.level` (read) | | ✓ | ✓ | `level` |
+| `gdmp.level.create/update/remove/transaction/getByHandle` | | | ✓ | `level` (Build) |
+| `gdmp.level.spawn` | ✓ `(group[, playerId])` | ✓ `(group)` | | `levelControl` |
+| `gdmp.input` | | ✓ | | `input` |
+| `gdmp.player` | | ✓ | | `playerControl` |
+| `gdmp.ui` | | ✓ | ✓ | `nativeUI` |
+| `gdmp.web` | | ✓ | ✓ | `webUI` |
+
+## Rules every call follows
+
+- **Values** a call returns are frozen copies: reading them is free, changing them throws.
+- **Callbacks** (`on...`) stay registered while the script is loaded; each kind has a limit (64 by default).
+- **A bad argument** throws a `TypeError` that names the call and what it expected, for example
+  `gdmp.players.teleport: expects (id, x, y) ...`. Nothing happens then.
+- **Coordinates** are GD level units: 30 = one block; a player standing on the ground row is at `y = 105`.
+- **`gdmp.version`** is the API level as a string (`"103"` today). Compare it as a number:
+  `Number(gdmp.version) >= 92`. [Versions →](/reference/versions/)
+
+## Server and clients talk
+
+- [`gdmp.state`](/reference/state/): the server writes keys, every client reads them and hears changes. A player who
+  joins late gets everything. Use it for scores, phases, who is IT.
+- [`gdmp.net`](/reference/net/): messages between the server script and client scripts, for events ("you got a coin").
+
+Next: [your first script](/scripting/first-script/).

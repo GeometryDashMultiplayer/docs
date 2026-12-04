@@ -1,0 +1,44 @@
+---
+title: Music, HUD and level tips
+description: Music, silence, the attempt counter, GD's restart key, camera zoom and checkpoints in a GDMP level.
+---
+
+## Music
+
+Music in a GDMP level is GD's own: put a **Song trigger** left of the start (not spawn-triggered). It starts with the
+level and again after every death, replacing the default song.
+
+Use a song GD **ships with the game** so every player has it, for example:
+
+| Song id | Name |
+|---|---|
+| 10006086 | Awakening of Darkness |
+| 10005829 | Dungeon 09 |
+| 10006555 | Tomb |
+
+## No GD music
+
+If your experience plays its own music with [`gdmp.audio`](/reference/audio/), silence GD's: every GD level has a
+song. Place a **Song trigger** before the start line, set its **volume to 0**, and leave **Spawn Triggered** off (any
+shipped song, e.g. 10002875). Your own `gdmp.audio` music and sounds are not affected.
+
+## The attempt counter
+
+GD's "Attempt N" text is hidden in GDMP levels. To show it, add a text object reading `gdmp attempts show` (anywhere;
+left of the start is tidy), or in Build open the menu (ESC) → **Settings** → **Attempt counter**.
+
+## Restarting and checkpoints
+
+- GD's **restart key (R)** does nothing in a GDMP level: it would put the player at GD's start and skip your
+  experience's spawn. Respawning belongs to the experience (Studio checkpoints, or `gdmp.player.respawn()`).
+- GD's own **platformer checkpoints** do not take effect in a GDMP level: use GDMP's
+  (`gdmp zone ... : checkpoint`) or the server's `gdmp.players.teleport` after a respawn.
+
+## Camera zoom
+
+A **Camera Zoom** trigger left of the start sets the level's zoom, the same way as the Song trigger.
+
+## Players don't collide
+
+GDMP draws the other players **without physics**: nobody blocks, pushes or lands on anybody. A game that needs
+contact (tag, infection) asks for it with [`gdmp.players.onTouch`](/reference/players/#touch-players-meeting-each-other).

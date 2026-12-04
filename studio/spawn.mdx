@@ -1,0 +1,31 @@
+---
+title: Spawn points and spectators
+description: Where players appear, teams, and where players who are out wait.
+---
+
+## Spawn points: `gdmp spawn`
+
+```text
+gdmp spawn [<team>]
+```
+
+Where players appear when they join, at every round start, and when they respawn (unless they reached a
+checkpoint). Several spawn points spread the players out.
+
+A **team name** (`gdmp spawn red`) makes it that team's spawn: players are put into teams automatically, the smallest
+team first.
+
+```text
+gdmp spawn red
+gdmp spawn red
+gdmp spawn blue
+gdmp spawn blue
+```
+
+## Spectators: `gdmp spectate`
+
+```text
+gdmp spectate
+```
+
+Where players who are **out** wait (survival). Without one, an out player is frozen where they were and hidden.

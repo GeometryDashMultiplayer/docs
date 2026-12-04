@@ -1,0 +1,41 @@
+---
+title: Studio objects
+description: Text objects that turn a Geometry Dash level into a multiplayer game -- no code.
+---
+
+A **Studio object** is an ordinary **text object** (the "A" in GD's editor) whose text starts with `gdmp`. Place it,
+type its text, and it becomes part of the game.
+
+- **Players never see it.** Studio objects are removed from the level players get.
+- **The server runs it** with GDMP's built-in runtime.
+- **Position matters.** Place a Studio object on the row where players walk: a zone on the ground row covers players
+  walking there.
+
+## The objects
+
+| Text | What it is | |
+|---|---|---|
+| `gdmp game <mode> ...` | the game rules: race, survival, score or free play, with rounds | [Game rules](/studio/game/) |
+| `gdmp spawn [team]` | where players appear | [Spawn points](/studio/spawn/) |
+| `gdmp spectate` | where players who are out wait | [Spectators](/studio/spawn/#spectators-gdmp-spectate) |
+| `gdmp zone <name> ... : <actions>` | a rectangle that does something when a player enters | [Zones](/studio/zones/) |
+| `gdmp move <free\|platformer> ...` | top-down movement, for the level or an area | [Free movement](/studio/movement/) |
+| `gdmp attempts show` | shows GD's "Attempt N" text (hidden by default) | [Level tips](/studio/level-tips/) |
+
+## A complete race in five objects
+
+```text
+gdmp game race time=120 min=2
+gdmp spawn
+gdmp spawn
+gdmp zone cp1 w=60 h=120 : checkpoint; say Checkpoint 1!
+gdmp zone flag w=60 h=180 : finish
+```
+
+Place the two spawn points at the start, the checkpoint halfway, the flag at the end, and **Save to Package**.
+
+:::tip[Studio objects and scripts together]
+Studio objects add the capabilities they need to the manifest by themselves. A script can still listen to a Studio
+zone (`gdmp.zones.onEnter`, zone id `studio:<name>`) and read the Studio game's state
+(`gdmp.state.get('studio.phase')`).
+:::

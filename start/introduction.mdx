@@ -1,0 +1,57 @@
+---
+title: Introduction
+description: What a GDMP experience is, and the two ways to make one.
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import Clip from '../../../components/Clip.astro';
+
+GDMP turns Geometry Dash levels into **multiplayer experiences**: a race, a survival game, a coin rush, a game of tag, a
+co-op escape, a farming game. You build the level in **Geometry Dash's own editor**, and players join it from the GDMP
+launcher and play it together.
+
+<Clip src="/media/01-editor-tour.mp4" poster="/media/01-editor-tour.jpg"
+  caption="A whole multiplayer level (Floor 13) in Geometry Dash's editor." />
+
+## Two ways to add the rules
+
+<CardGrid>
+  <Card title="Studio objects (no code)" icon="puzzle">
+    Text objects you place in the level whose text starts with `gdmp`. They become spawn points, checkpoints, finish
+    lines, scoring zones and whole game modes with rounds, a countdown and results.
+  </Card>
+  <Card title="Scripts (JavaScript)" icon="seti:javascript">
+    When you want your own rules: a server script decides what happens, a client script draws UI and effects on each
+    player's screen. Everything goes through one global, `gdmp`.
+  </Card>
+</CardGrid>
+
+You can use both at once: a script can listen to your Studio zones and read the Studio game's state.
+
+## What you make: a package
+
+A finished experience is a **package**, a folder with:
+
+- `manifest.json` -- its name, version, creator and what its scripts may use;
+- the level (`world/main.gdl`) and the world document (`world/main.gdw`);
+- optionally scripts (`scripts/server/main.js`, `scripts/client/main.js`), a web UI (`ui/`), pictures and sounds, and
+  a store (`store.json`).
+
+The launcher creates and updates the package for you; a no-code creator never edits a file by hand.
+[Everything about the package →](/publish/package/)
+
+## The path from idea to players
+
+<Steps>
+
+1. **Create** an experience from a template in the launcher (Race, Survival, Coin Rush or Empty).
+2. **Build** the level in Geometry Dash's editor, alone or with friends live.
+3. **Test** it in one click from the editor: you play it as a player.
+4. **Publish** it on GDMP with a page, thumbnails and a video, and optionally a store.
+
+</Steps>
+
+:::tip[Coordinates]
+Everything in GDMP uses Geometry Dash's level units: **30 units = one block**, and a player standing on the ground
+row is at `y = 105`.
+:::

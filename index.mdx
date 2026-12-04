@@ -1,0 +1,48 @@
+---
+title: GDMP Creators
+description: Build multiplayer experiences on Geometry Dash levels -- no code with Studio objects, or JavaScript when you want more.
+template: splash
+hero:
+  title: Make Geometry Dash multiplayer
+  tagline: Build the level in Geometry Dash's own editor. Add the rules with Studio objects (no code) or with JavaScript. Publish it on GDMP and play it with everyone.
+  actions:
+    - text: Build your first experience
+      link: /start/first-experience/
+      icon: right-arrow
+      variant: primary
+    - text: API reference
+      link: /reference/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Pick your path
+
+<CardGrid>
+  <Card title="No code: Studio objects" icon="puzzle">
+    Type a line of text in a text object -- `gdmp game race`, `gdmp zone coin : score 1` -- and it becomes spawn
+    points, checkpoints, finish lines, coins and whole game modes. [Start with Studio →](/studio/overview/)
+  </Card>
+  <Card title="Code: the gdmp API" icon="seti:javascript">
+    Server and client scripts in JavaScript: players, zones, shared state, sounds, your own sprites, UI, saving data.
+    [How scripts work →](/scripting/overview/)
+  </Card>
+  <Card title="Build together" icon="rocket">
+    Build mode opens Geometry Dash's editor on your level, and your friends edit the same level live with you.
+    [Build with GD's editor →](/start/build/)
+  </Card>
+  <Card title="Publish and earn" icon="star">
+    Put it on GDMP with a page, thumbnails and a video. Sell game passes and products for Gems and keep 70%.
+    [Publish & earn →](/publish/package/)
+  </Card>
+</CardGrid>
+
+## Popular
+
+<CardGrid>
+  <LinkCard title="Zones" description="Checkpoints, finish lines, coins, traps, shops: every zone action." href="/studio/zones/" />
+  <LinkCard title="Your first script" description="A coin game in 40 lines of JavaScript." href="/scripting/first-script/" />
+  <LinkCard title="Saving data" description="Keep players' progress and leaderboards between sessions." href="/scripting/data/" />
+  <LinkCard title="gdmp.sprites" description="Your own pictures and animations, drawn by GD's engine." href="/reference/sprites/" />
+</CardGrid>

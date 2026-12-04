@@ -1,0 +1,131 @@
+---
+title: The launcher
+description: Everything the GDMP launcher does -- playing, joining friends, creating, publishing -- and what Developer Mode adds.
+---
+
+import Clip from '../../../components/Clip.astro';
+
+The **GDMP launcher** is where everything starts: finding games, playing with friends, making your own experiences,
+publishing them and earning from them. You never open Geometry Dash yourself: the launcher starts it for you, with the
+right level, already connected to the other players.
+
+<Clip src="/media/launcher-tour.mp4" poster="/media/launcher-tour.jpg"
+  caption="Home, Discover, Friends, Create, Gems and Settings." />
+
+## Around the launcher
+
+### The side bar
+
+| | What it is for |
+|---|---|
+| **Home** | Your last experience with **Play**, **Build** and **Details**, your friends, and every experience you have installed. |
+| **Discover** | **Live servers**: games people are hosting right now, with how many are playing. **Published experiences**: everything on GDMP. |
+| **Friends** | Your friends and who is online, friend requests (received and sent) and the people you blocked. Join a friend's game from here. |
+| **Create** | New experiences from a template, and the ones you are making. See [Your first experience](/start/first-experience/). |
+| **Creator Hub** | The experiences you published: their page, store, earnings, numbers and ads. See [Creator Hub](/publish/creator-hub/). |
+| **Gems** | Your Gems, Gem packs, your history, and what your experiences earned. |
+| **Settings** | Your account, the game, the app, updates and help (and Developer Mode). |
+
+### The top bar
+
+- **Search** finds experiences and players as you type.
+- **The ticket** opens the invite-code box (see [Joining with a code](#joining-with-an-invite-code)).
+- **Your Gems**, then **the bell**: your notifications, such as friend requests, messages from GDMP and the results of
+  your media reviews.
+- **Your profile**: your name, your icon and who can see what you do.
+
+## Playing
+
+Press **Play** on any experience. A bar at the bottom of the launcher follows your game while it starts: finding a
+server, starting Geometry Dash, loading the level, then **in game**. When you are the host and **Host online** is on,
+the bar shows the game's **invite code**; anyone who enters it joins you.
+
+<Clip src="/media/launcher-session.mp4" poster="/media/launcher-session.jpg"
+  caption="Play: the bar follows the game from the first click to in-game, then End session." />
+
+- **End session** (in the bar), or **Return to Launcher** in the game's GDMP menu, ends the game and brings you back.
+- If something goes wrong while the game starts, the bar says so in plain words. With
+  [Developer Mode](#developer-mode) on, the **Developer** log has the details.
+- A published experience runs on GDMP's own servers: you just play. An experience on your PC (one you are making) is
+  hosted by your PC while you play it.
+
+### Joining with an invite code
+
+Press the **ticket** next to the search box, type the code (with or without the dash) and press **Join**. The launcher
+finds the game, downloads the experience if you don't have it yet, and puts you in.
+
+<Clip src="/media/launcher-invite.mp4" poster="/media/launcher-invite.jpg" caption="Joining a friend's game with its invite code." />
+
+## An experience's page
+
+**Details** (or a card) opens an experience's page:
+
+- **Play** and **Build** ([Build with GD's editor](/start/build/)).
+- **About**: its description, how many players fit, live servers and how many people are playing.
+- **Servers**: the games running right now, each with **Join**.
+- **Store**: its game passes and products, bought with Gems.
+- **Hosting**, for games you host from your PC:
+  - **Host online**: your game gets an invite code, so friends anywhere can join.
+  - **List publicly**: your game also appears in Discover, under Live servers. Off: only people with the code can join.
+  - **Open my port (UPnP)**: asks your router to let friends outside your home in while you host, and to close it
+    again afterwards. Turn it on only if friends cannot reach your game.
+- **More**:
+  - **Second player**: a second game on the same PC, joined to yours, for testing multiplayer alone.
+  - **Open folder**: the experience's package on your PC.
+  - **Publish to the hub**: uploads this version so players find it under Discover. Click it twice: the first click
+    asks you to confirm.
+
+<Clip src="/media/launcher-experience.mp4" poster="/media/launcher-experience.jpg"
+  caption="An experience's page: Play and Build, Hosting, and Publish (a second click confirms)." />
+
+## The game check
+
+GDMP plays only an **unmodified Geometry Dash**, so every player sees the same level and plays by the same rules:
+
+- **No mod loaders and no patched game files.** If you have **Geode**, you can keep it: GDMP tells you once that Geode
+  and its mods don't run in GDMP games, switches it off while a GDMP game starts, and turns it back on by itself.
+  Mods that give an advantage (hacks, bots, macros) have to be removed before you can play.
+- **The original textures for everything that draws levels.** Texture packs that only change menus, fonts, buttons or
+  icons are fine.
+- GDMP only reads your game files to check them; it never changes your game.
+
+**Settings → Game → Game check → Check now** shows the result at any time, and **Details** lists anything it found
+and how to fix it.
+
+## Settings
+
+| Section | |
+|---|---|
+| **Account** | Your name, your profile and icon, and signing out. |
+| **Game** | Where Geometry Dash is (**Auto-detect** finds your Steam copy), the game check, whether friends see what you do in Geometry Dash outside GDMP, and your Discord status. |
+| **App** | Interface sounds, keeping GDMP in the system tray when you close the window (so invites still reach you), and starting GDMP with Windows. |
+| **Updates** | GDMP updates itself when the launcher starts; this shows your version and any update in progress. |
+| **Help** | **Report a problem**: describe what went wrong and send it. The report includes the launcher's logs, so the GDMP team can see what happened. |
+| **Developer** | Developer Mode (below). |
+
+## Developer Mode
+
+Developer Mode is for **creators and testers**. Turn it on in **Settings → Developer**. Nothing changes for your games
+or your account; it only shows more:
+
+<Clip src="/media/launcher-developer-mode.mp4" poster="/media/launcher-developer-mode.jpg"
+  caption="Settings → Developer → Developer Mode: the developer settings appear, and the Developer log joins the side bar." />
+
+| | What it does |
+|---|---|
+| **Developer** (side bar) | The launcher's **live log**: every step of starting a game (the server, the level, your scripts, the moment the game is ready), warnings and errors, as they happen. When a game does not start or a script fails, this is where to look. |
+| **GDMP Hub** | The server GDMP talks to for accounts, friends, Gems and experiences. An installed GDMP always uses its own hub and shows it here. In a development copy you can point it at a hub you run yourself; another hub can never install GDMP updates and never receives your sign-in. |
+| **Experiences folder** | Where the experiences you make are kept on your PC. |
+| **Developer log** | Opens the Developer page. |
+| **Developer tools** | The inspector for the launcher's own window (also **F12**), for testers looking into a display problem. |
+
+:::tip[The game has a log too]
+Your scripts' `gdmp.log(...)` lines and their errors are written to the game's log, next to the launcher. The
+**Developer** page tells you where.
+:::
+
+### Hosting while you test
+
+With your experience selected, the **Hosting** switches on its page decide who can join the game your PC hosts:
+**Host online** for an invite code, **List publicly** to show it in Discover, and **Open my port (UPnP)** if friends
+cannot reach you. Published experiences don't need any of this: GDMP hosts them.
